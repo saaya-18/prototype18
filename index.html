@@ -1,0 +1,559 @@
+<style>
+  :root{
+    --paper:#F6F4EF;
+    --ink:#20232B;
+    --ink-soft:#5B5F6B;
+    --line:#DAD6CC;
+    --indigo:#2E3B6B;
+    --indigo-soft:#5A6AA8;
+    --good:#2F6E4F;
+    --warn:#B4551A;
+    --card:#FFFFFF;
+    --naming:#2E3B6B;
+    --comp:#8A5A2E;
+    --fluency:#2F6E4F;
+  }
+  *{box-sizing:border-box;}
+  .imltp-root{
+    font-family: 'Georgia','Iowan Old Style',serif;
+    background:var(--paper);
+    color:var(--ink);
+    min-height:100%;
+    padding:32px 20px 56px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+  }
+  .imltp-wrap{ width:100%; max-width:680px; }
+  .imltp-eyebrow{
+    font-family:'Helvetica Neue',Arial,sans-serif;
+    font-size:11px; letter-spacing:.16em; text-transform:uppercase;
+    color:var(--indigo-soft); font-weight:600; margin-bottom:6px;
+  }
+  .imltp-title{ font-size:27px; font-weight:700; letter-spacing:-.01em; margin:0 0 6px; }
+  .imltp-sub{
+    font-family:'Helvetica Neue',Arial,sans-serif; font-size:13.5px;
+    color:var(--ink-soft); margin:0 0 22px; line-height:1.55;
+  }
+  .imltp-wave{ width:100%; height:30px; margin-bottom:24px; }
+  .imltp-wave path{ fill:none; stroke:var(--indigo); stroke-width:1.5; stroke-linecap:round; opacity:.5; }
+
+  .imltp-card{ background:var(--card); border:1px solid var(--line); border-radius:4px; padding:24px 24px; margin-bottom:16px; }
+
+  .imltp-field-label{
+    font-family:'Helvetica Neue',Arial,sans-serif; font-size:11px; letter-spacing:.1em;
+    text-transform:uppercase; color:var(--ink-soft); font-weight:600; margin-bottom:8px;
+  }
+  .imltp-pillrow{ display:flex; flex-wrap:wrap; gap:8px; margin-bottom:20px; }
+  .imltp-pill{
+    font-family:'Helvetica Neue',Arial,sans-serif; font-size:13px;
+    padding:8px 14px; border:1px solid var(--line); border-radius:20px;
+    background:#FCFBF8; cursor:pointer; color:var(--ink); transition:all .15s ease;
+  }
+  .imltp-pill.active{ background:var(--indigo); border-color:var(--indigo); color:#fff; }
+  .imltp-pill:hover:not(.active){ border-color:var(--indigo-soft); }
+
+  .imltp-task-btn{
+    display:block; width:100%; text-align:left;
+    font-family:'Helvetica Neue',Arial,sans-serif;
+    background:#FCFBF8; border:1px solid var(--line); border-radius:4px;
+    padding:14px 16px; margin-bottom:10px; cursor:pointer;
+  }
+  .imltp-task-btn:hover{ border-color:var(--indigo-soft); }
+  .imltp-task-btn .t{ font-weight:700; font-size:14px; color:var(--ink); }
+  .imltp-task-btn .d{ font-size:12px; color:var(--ink-soft); margin-top:2px; }
+
+  .imltp-stimulus{ font-size:60px; text-align:center; margin:4px 0 18px; line-height:1; }
+  .imltp-sentence{
+    font-family:'Helvetica Neue',Arial,sans-serif; font-size:16px;
+    background:#FCFBF8; border:1px solid var(--line); border-radius:4px;
+    padding:16px 18px; margin-bottom:16px; line-height:1.5;
+  }
+  .imltp-question{ font-family:'Helvetica Neue',Arial,sans-serif; font-size:13px; color:var(--ink-soft); margin-bottom:14px; }
+
+  .imltp-progress{
+    font-family:'Helvetica Neue',Arial,sans-serif; font-size:11px; letter-spacing:.08em;
+    color:var(--ink-soft); text-align:center; margin-bottom:16px; text-transform:uppercase;
+  }
+  .imltp-form{ display:flex; gap:10px; }
+  .imltp-input{
+    flex:1; font-family:'Helvetica Neue',Arial,sans-serif; font-size:16px;
+    padding:12px 14px; border:1px solid var(--line); border-radius:3px; background:#FCFBF8; color:var(--ink);
+  }
+  .imltp-input:focus{ outline:none; border-color:var(--indigo-soft); }
+  .imltp-textarea{
+    width:100%; min-height:90px; font-family:'Helvetica Neue',Arial,sans-serif; font-size:14px;
+    padding:12px 14px; border:1px solid var(--line); border-radius:3px; background:#FCFBF8; color:var(--ink); resize:vertical;
+  }
+  .imltp-textarea:focus{ outline:none; border-color:var(--indigo-soft); }
+
+  .imltp-btn{
+    font-family:'Helvetica Neue',Arial,sans-serif; font-size:14px; font-weight:600;
+    padding:12px 20px; background:var(--indigo); color:#fff; border:none; border-radius:3px; cursor:pointer;
+  }
+  .imltp-btn:hover{ background:#232C50; }
+  .imltp-btn:disabled{ background:#B7BCCB; cursor:default; }
+  .imltp-btn-ghost{ background:transparent; color:var(--indigo); border:1px solid var(--indigo-soft); }
+  .imltp-btn-ghost:hover{ background:#F0EFF8; }
+  .imltp-btn-block{ width:100%; }
+
+  .imltp-mcq{ display:grid; gap:10px; }
+  .imltp-mcq button{
+    font-family:'Helvetica Neue',Arial,sans-serif; font-size:14px; text-align:left;
+    padding:12px 16px; border:1px solid var(--line); border-radius:3px; background:#FCFBF8; cursor:pointer; color:var(--ink);
+  }
+  .imltp-mcq button:hover{ border-color:var(--indigo-soft); }
+  .imltp-mcq button:disabled{ cursor:default; }
+  .imltp-mcq button.correct{ border-color:var(--good); background:#EFF6F1; }
+  .imltp-mcq button.incorrect{ border-color:var(--warn); background:#FBF0E9; }
+
+  .imltp-feedback{ font-family:'Helvetica Neue',Arial,sans-serif; font-size:13px; margin-top:12px; min-height:18px; }
+  .imltp-feedback.correct{ color:var(--good); }
+  .imltp-feedback.incorrect{ color:var(--warn); }
+
+  .imltp-summary-row{
+    display:flex; justify-content:space-between; align-items:baseline; padding:10px 0;
+    border-bottom:1px solid var(--line); font-family:'Helvetica Neue',Arial,sans-serif;
+  }
+  .imltp-summary-row:last-child{ border-bottom:none; }
+  .imltp-summary-label{ font-size:13px; color:var(--ink-soft); }
+  .imltp-summary-value{ font-size:20px; font-weight:700; }
+
+  .imltp-actions{ display:flex; gap:10px; margin-top:20px; flex-wrap:wrap; }
+
+  .imltp-section-label{
+    font-family:'Helvetica Neue',Arial,sans-serif; font-size:11px; letter-spacing:.14em;
+    text-transform:uppercase; color:var(--ink-soft); font-weight:600; margin:30px 0 10px;
+    display:flex; align-items:center; gap:8px;
+  }
+  .imltp-section-label::after{ content:''; flex:1; height:1px; background:var(--line); }
+
+  .imltp-chart-empty{
+    font-family:'Helvetica Neue',Arial,sans-serif; font-size:13px; color:var(--ink-soft);
+    text-align:center; padding:24px 0;
+  }
+  .imltp-legend{ display:flex; gap:16px; font-family:'Helvetica Neue',Arial,sans-serif; font-size:11.5px; color:var(--ink-soft); margin-top:8px; flex-wrap:wrap; }
+  .imltp-legend span{ display:inline-flex; align-items:center; gap:5px; }
+  .imltp-dot{ width:8px; height:8px; border-radius:50%; display:inline-block; }
+
+  .imltp-timer{
+    font-family:'Helvetica Neue',Arial,sans-serif; font-size:13px; color:var(--warn); text-align:center; margin-bottom:10px; font-weight:600;
+  }
+
+  table.imltp-log{ width:100%; border-collapse:collapse; font-family:'Helvetica Neue',Arial,sans-serif; font-size:12.5px; }
+  table.imltp-log th, table.imltp-log td{ text-align:left; padding:8px 6px; border-bottom:1px solid var(--line); color:var(--ink-soft); }
+  table.imltp-log th{ font-size:10.5px; letter-spacing:.06em; text-transform:uppercase; color:var(--ink-soft); }
+  table.imltp-log td.strong{ color:var(--ink); font-weight:600; }
+
+  .imltp-footnote{
+    font-family:'Helvetica Neue',Arial,sans-serif; font-size:11px; color:var(--ink-soft);
+    text-align:center; margin-top:30px; line-height:1.6;
+  }
+</style>
+
+<div class="imltp-root">
+  <div class="imltp-wrap">
+    <div class="imltp-eyebrow">IMLTP &mdash; Prototype v2</div>
+    <h1 class="imltp-title">Multi-Module Language Tracker</h1>
+    <p class="imltp-sub">Three assessment modules with a live analysis dashboard. Runs in English as a placeholder &mdash; item logic, not language content, is what's demonstrated here.</p>
+
+    <svg class="imltp-wave" viewBox="0 0 680 30" preserveAspectRatio="none"><path id="imltp-wave-path" d="M0,15 L680,15"></path></svg>
+
+    <div id="imltp-main"></div>
+
+    <div class="imltp-section-label">Analysis</div>
+    <div id="imltp-analysis"></div>
+
+    <p class="imltp-footnote">Prototype for demonstration only. Item content, scoring logic, and condition tags are illustrative placeholders &mdash; not clinically validated instruments.</p>
+  </div>
+</div>
+
+<script>
+(function(){
+  const NAMING_ITEMS = [
+    {emoji:'🍎', word:'apple'}, {emoji:'🔑', word:'key'}, {emoji:'🪑', word:'chair'},
+    {emoji:'☂️', word:'umbrella'}, {emoji:'🪜', word:'ladder'}, {emoji:'✏️', word:'pencil'},
+    {emoji:'✂️', word:'scissors'}, {emoji:'🪁', word:'kite'}, {emoji:'🥁', word:'drum'},
+    {emoji:'⚓', word:'anchor'}, {emoji:'🧹', word:'broom'}, {emoji:'🕯️', word:'candle'}
+  ];
+
+  const COMP_ITEMS = [
+    { text:'The cup is on the table, not under it.', q:'Where is the cup?', opts:['On the table','Under the table'], correct:0 },
+    { text:'The boy who is not running is tall.', q:'Who is tall?', opts:['The boy who is running','The boy who is not running'], correct:1 },
+    { text:'Before opening the door, she turned off the light.', q:'What did she do first?', opts:['Opened the door','Turned off the light'], correct:1 },
+    { text:'The girl the teacher praised was smiling.', q:'Who was smiling?', opts:['The teacher','The girl'], correct:1 },
+    { text:'Unless it rains, the match will continue.', q:'When does the match NOT continue?', opts:['If it rains','If it is sunny'], correct:0 },
+    { text:'The book that is not on the shelf is red.', q:'Which book is red?', opts:['The one on the shelf','The one not on the shelf'], correct:1 }
+  ];
+
+  const FLUENCY_CATEGORY = 'animals';
+  const FLUENCY_SECONDS = 45;
+
+  const CONDITIONS = ['General / demo','Post-stroke','Parkinson\u2019s','Dementia / MCI'];
+  const RESPONSE_MODES = ['Typed','Multiple choice'];
+
+  let state = { condition: CONDITIONS[0], responseMode: RESPONSE_MODES[0] };
+  let sessions = [];
+
+  const mainEl = document.getElementById('imltp-main');
+  const analysisEl = document.getElementById('imltp-analysis');
+  const wavePath = document.getElementById('imltp-wave-path');
+
+  function animateWave(){
+    let pts='M0,15 ';
+    for(let x=0;x<=680;x+=16){ const y=15+Math.sin(x/26)*(2.5+Math.random()*3.5); pts+=`L${x},${y.toFixed(1)} `; }
+    wavePath.setAttribute('d', pts);
+  }
+  animateWave(); setInterval(animateWave, 1500);
+
+  function shuffle(arr){ return arr.map(v=>[Math.random(),v]).sort((a,b)=>a[0]-b[0]).map(v=>v[1]); }
+  function normalize(s){ return (s||'').trim().toLowerCase().replace(/[^a-z]/g,''); }
+
+  async function loadSessions(){
+    try{
+      const res = await window.storage.get('imltp:sessions_v2', false);
+      sessions = res && res.value ? JSON.parse(res.value) : [];
+    }catch(e){ sessions = []; }
+    renderAnalysis();
+  }
+  async function persist(){
+    try{ await window.storage.set('imltp:sessions_v2', JSON.stringify(sessions), false); }catch(e){}
+  }
+  async function saveSession(rec){
+    sessions.push(Object.assign({date:new Date().toISOString(), condition:state.condition, responseMode:state.responseMode}, rec));
+    await persist();
+    renderAnalysis();
+  }
+
+  // ---------- SETUP SCREEN ----------
+  function renderSetup(){
+    mainEl.innerHTML = `
+      <div class="imltp-card">
+        <div class="imltp-field-label">Condition profile (for demo tagging)</div>
+        <div class="imltp-pillrow" id="cond-row"></div>
+        <div class="imltp-field-label">Response mode (applies to Naming task)</div>
+        <div class="imltp-pillrow" id="mode-row"></div>
+        <div class="imltp-field-label">Choose a module</div>
+        <button class="imltp-task-btn" data-task="naming">
+          <div class="t">Picture Naming</div>
+          <div class="d">12 items &middot; confrontation naming, word retrieval</div>
+        </button>
+        <button class="imltp-task-btn" data-task="comprehension">
+          <div class="t">Sentence Comprehension</div>
+          <div class="d">6 items &middot; negation &amp; embedded clauses, multiple choice</div>
+        </button>
+        <button class="imltp-task-btn" data-task="fluency">
+          <div class="t">Verbal Fluency</div>
+          <div class="d">${FLUENCY_SECONDS}s timed &middot; category: ${FLUENCY_CATEGORY}</div>
+        </button>
+      </div>
+    `;
+    const condRow = document.getElementById('cond-row');
+    CONDITIONS.forEach(c=>{
+      const p=document.createElement('div');
+      p.className='imltp-pill'+(c===state.condition?' active':'');
+      p.textContent=c;
+      p.onclick=()=>{ state.condition=c; renderSetup(); };
+      condRow.appendChild(p);
+    });
+    const modeRow = document.getElementById('mode-row');
+    RESPONSE_MODES.forEach(m=>{
+      const p=document.createElement('div');
+      p.className='imltp-pill'+(m===state.responseMode?' active':'');
+      p.textContent=m;
+      p.onclick=()=>{ state.responseMode=m; renderSetup(); };
+      modeRow.appendChild(p);
+    });
+    mainEl.querySelectorAll('.imltp-task-btn').forEach(btn=>{
+      btn.onclick=()=>{
+        const task = btn.getAttribute('data-task');
+        if(task==='naming') runNaming();
+        if(task==='comprehension') runComprehension();
+        if(task==='fluency') runFluency();
+      };
+    });
+  }
+
+  // ---------- NAMING ----------
+  function runNaming(){
+    let idx=0, correct=0, responses=[];
+    const items = shuffle(NAMING_ITEMS);
+    function step(){
+      if(idx>=items.length){ finish(); return; }
+      const item=items[idx];
+      const start=Date.now();
+      let html = `<div class="imltp-card">
+        <div class="imltp-progress">Naming &middot; item ${idx+1} of ${items.length}</div>
+        <div class="imltp-stimulus">${item.emoji}</div>`;
+      if(state.responseMode==='Typed'){
+        html += `<form class="imltp-form" id="imltp-form" autocomplete="off">
+          <input class="imltp-input" id="imltp-answer" placeholder="Type what you see&hellip;" autofocus />
+          <button class="imltp-btn" type="submit">Submit</button>
+        </form>
+        <div class="imltp-feedback" id="imltp-fb"></div></div>`;
+      } else {
+        const distractors = shuffle(NAMING_ITEMS.filter(x=>x.word!==item.word)).slice(0,3).map(x=>x.word);
+        const opts = shuffle([item.word, ...distractors]);
+        html += `<div class="imltp-mcq" id="imltp-mcq">` + opts.map(o=>`<button data-w="${o}">${o}</button>`).join('') + `</div>
+        <div class="imltp-feedback" id="imltp-fb"></div></div>`;
+      }
+      mainEl.innerHTML = html;
+
+      if(state.responseMode==='Typed'){
+        document.getElementById('imltp-form').addEventListener('submit', e=>{
+          e.preventDefault();
+          const val=document.getElementById('imltp-answer').value;
+          const ms=Date.now()-start;
+          const ok = normalize(val)===item.word;
+          if(ok) correct++;
+          responses.push({item:item.word, ms, ok});
+          const fb=document.getElementById('imltp-fb');
+          fb.textContent = ok? 'Recorded.' : `Recorded (expected "${item.word}").`;
+          fb.className='imltp-feedback '+(ok?'correct':'incorrect');
+          document.getElementById('imltp-answer').disabled=true;
+          mainEl.querySelector('.imltp-btn').disabled=true;
+          setTimeout(()=>{ idx++; step(); }, 500);
+        });
+      } else {
+        document.querySelectorAll('#imltp-mcq button').forEach(b=>{
+          b.onclick=()=>{
+            const ms=Date.now()-start;
+            const chosen=b.getAttribute('data-w');
+            const ok = chosen===item.word;
+            if(ok) correct++;
+            responses.push({item:item.word, ms, ok});
+            document.querySelectorAll('#imltp-mcq button').forEach(x=>{
+              x.disabled=true;
+              if(x.getAttribute('data-w')===item.word) x.classList.add('correct');
+              else if(x===b) x.classList.add('incorrect');
+            });
+            const fb=document.getElementById('imltp-fb');
+            fb.textContent = ok? 'Recorded.' : `Recorded (expected "${item.word}").`;
+            fb.className='imltp-feedback '+(ok?'correct':'incorrect');
+            setTimeout(()=>{ idx++; step(); }, 500);
+          };
+        });
+      }
+    }
+    function finish(){
+      const avgMs = Math.round(responses.reduce((a,r)=>a+r.ms,0)/responses.length);
+      mainEl.innerHTML = summaryCard('Picture Naming', correct, items.length, avgMs);
+      bindSummaryActions();
+      saveSession({task:'naming', score:correct, maxScore:items.length, avgMs});
+    }
+    step();
+  }
+
+  // ---------- COMPREHENSION ----------
+  function runComprehension(){
+    let idx=0, correct=0, responses=[];
+    const items = shuffle(COMP_ITEMS);
+    function step(){
+      if(idx>=items.length){ finish(); return; }
+      const item=items[idx];
+      const start=Date.now();
+      mainEl.innerHTML = `<div class="imltp-card">
+        <div class="imltp-progress">Comprehension &middot; item ${idx+1} of ${items.length}</div>
+        <div class="imltp-sentence">${item.text}</div>
+        <div class="imltp-question">${item.q}</div>
+        <div class="imltp-mcq" id="imltp-mcq">${item.opts.map((o,i)=>`<button data-i="${i}">${o}</button>`).join('')}</div>
+        <div class="imltp-feedback" id="imltp-fb"></div>
+      </div>`;
+      document.querySelectorAll('#imltp-mcq button').forEach(b=>{
+        b.onclick=()=>{
+          const ms=Date.now()-start;
+          const chosen=parseInt(b.getAttribute('data-i'));
+          const ok = chosen===item.correct;
+          if(ok) correct++;
+          responses.push({ms, ok});
+          document.querySelectorAll('#imltp-mcq button').forEach(x=>{
+            x.disabled=true;
+            if(parseInt(x.getAttribute('data-i'))===item.correct) x.classList.add('correct');
+            else if(x===b) x.classList.add('incorrect');
+          });
+          const fb=document.getElementById('imltp-fb');
+          fb.textContent = ok? 'Recorded.' : 'Recorded (incorrect).';
+          fb.className='imltp-feedback '+(ok?'correct':'incorrect');
+          setTimeout(()=>{ idx++; step(); }, 550);
+        };
+      });
+    }
+    function finish(){
+      const avgMs = Math.round(responses.reduce((a,r)=>a+r.ms,0)/responses.length);
+      mainEl.innerHTML = summaryCard('Sentence Comprehension', correct, items.length, avgMs);
+      bindSummaryActions();
+      saveSession({task:'comprehension', score:correct, maxScore:items.length, avgMs});
+    }
+    step();
+  }
+
+  // ---------- FLUENCY ----------
+  function runFluency(){
+    let seconds = FLUENCY_SECONDS;
+    let timerHandle;
+    mainEl.innerHTML = `<div class="imltp-card">
+      <div class="imltp-progress">Verbal Fluency &middot; category: ${FLUENCY_CATEGORY}</div>
+      <div class="imltp-timer" id="imltp-timer">${seconds}s remaining</div>
+      <div class="imltp-field-label">Type each word, separated by commas or new lines</div>
+      <textarea class="imltp-textarea" id="imltp-fluency-input" placeholder="e.g. dog, cat, elephant&hellip;" autofocus></textarea>
+      <div class="imltp-actions"><button class="imltp-btn" id="imltp-fluency-submit">Finish now</button></div>
+    </div>`;
+    const submitBtn = document.getElementById('imltp-fluency-submit');
+    const timerEl = document.getElementById('imltp-timer');
+    function finish(){
+      clearInterval(timerHandle);
+      const raw = document.getElementById('imltp-fluency-input').value;
+      const words = raw.split(/[,\n]/).map(w=>normalize(w)).filter(w=>w.length>1);
+      const unique = [...new Set(words)];
+      mainEl.innerHTML = summaryCard('Verbal Fluency', unique.length, null, null, `${unique.length} unique words in ${FLUENCY_SECONDS}s`);
+      bindSummaryActions();
+      saveSession({task:'fluency', score:unique.length, maxScore:null, avgMs:null});
+    }
+    submitBtn.onclick = finish;
+    timerHandle = setInterval(()=>{
+      seconds--;
+      timerEl.textContent = seconds+'s remaining';
+      if(seconds<=0){ finish(); }
+    }, 1000);
+  }
+
+  function summaryCard(title, correct, max, avgMs, customLine){
+    const scoreLine = max!=null
+      ? `<div class="imltp-summary-row"><span class="imltp-summary-label">Score</span><span class="imltp-summary-value">${correct} / ${max}</span></div>`
+      : `<div class="imltp-summary-row"><span class="imltp-summary-label">Result</span><span class="imltp-summary-value">${customLine||correct}</span></div>`;
+    const timeLine = avgMs!=null
+      ? `<div class="imltp-summary-row"><span class="imltp-summary-label">Average response time</span><span class="imltp-summary-value">${(avgMs/1000).toFixed(1)}s</span></div>`
+      : '';
+    return `<div class="imltp-card">
+      <div class="imltp-progress">${title} &middot; session complete</div>
+      ${scoreLine}${timeLine}
+      <div class="imltp-actions">
+        <button class="imltp-btn" id="imltp-back">Back to modules</button>
+      </div>
+    </div>`;
+  }
+  function bindSummaryActions(){
+    document.getElementById('imltp-back').onclick = renderSetup;
+  }
+
+  // ---------- ANALYSIS DASHBOARD ----------
+  function lineChartSVG(series, opts){
+    const w = opts.w||632, h = opts.h||150, pad=26;
+    const maxX = Math.max(1, ...series.map(s=>s.points.length-1));
+    const maxY = opts.maxY || Math.max(1, ...series.flatMap(s=>s.points.map(p=>p.y)));
+    let svg = `<svg viewBox="0 0 ${w} ${h}" style="width:100%;height:${h}px;">`;
+    svg += `<line x1="${pad}" y1="${h-pad}" x2="${w-8}" y2="${h-pad}" stroke="#DAD6CC" stroke-width="1"/>`;
+    series.forEach(s=>{
+      if(!s.points.length) return;
+      const pts = s.points.map((p,i)=>{
+        const x = s.points.length===1 ? (w-pad)/2+pad : pad + i*((w-pad-14)/Math.max(1,s.points.length-1));
+        const y = h-pad - (p.y/maxY)*(h-2*pad);
+        return {x,y};
+      });
+      const path = pts.map((p,i)=>(i===0?'M':'L')+p.x.toFixed(1)+','+p.y.toFixed(1)).join(' ');
+      svg += `<path d="${path}" fill="none" stroke="${s.color}" stroke-width="2"/>`;
+      pts.forEach(p=> svg += `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="3.5" fill="${s.color}"/>`);
+    });
+    svg += `</svg>`;
+    return svg;
+  }
+
+  function barChartSVG(bars){
+    const w=632, h=140, pad=26;
+    const maxY = Math.max(1, ...bars.map(b=>b.value));
+    const bw = (w-2*pad)/bars.length - 14;
+    let svg = `<svg viewBox="0 0 ${w} ${h+22}" style="width:100%;height:${h+22}px;">`;
+    svg += `<line x1="${pad}" y1="${h-pad+pad}" x2="${w-8}" y2="${h-pad+pad}" stroke="#DAD6CC" stroke-width="1"/>`;
+    bars.forEach((b,i)=>{
+      const x = pad + i*((w-2*pad)/bars.length) + 7;
+      const bh = (b.value/maxY) * (h-2*pad);
+      const y = h-pad+pad-bh;
+      svg += `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${bw.toFixed(1)}" height="${bh.toFixed(1)}" fill="${b.color}" rx="2"/>`;
+      svg += `<text x="${(x+bw/2).toFixed(1)}" y="${h-pad+pad+16}" font-size="10.5" fill="#5B5F6B" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif">${b.label}</text>`;
+      svg += `<text x="${(x+bw/2).toFixed(1)}" y="${(y-6).toFixed(1)}" font-size="11" fill="#20232B" text-anchor="middle" font-weight="700" font-family="Helvetica Neue, Arial, sans-serif">${b.value}%</text>`;
+    });
+    svg += `</svg>`;
+    return svg;
+  }
+
+  function renderAnalysis(){
+    if(!sessions.length){
+      analysisEl.innerHTML = `<div class="imltp-card"><div class="imltp-chart-empty">No sessions recorded yet. Complete a module above to start building the trend.</div></div>`;
+      return;
+    }
+    const namingComp = sessions.filter(s=>s.task==='naming'||s.task==='comprehension');
+    const namingSeries = { color:'var(--naming)'.includes('var')?'#2E3B6B':'#2E3B6B', points: sessions.filter(s=>s.task==='naming').map(s=>({y: Math.round(100*s.score/s.maxScore)})) };
+    const compSeries = { color:'#8A5A2E', points: sessions.filter(s=>s.task==='comprehension').map(s=>({y: Math.round(100*s.score/s.maxScore)})) };
+    const fluencySeries = { color:'#2F6E4F', points: sessions.filter(s=>s.task==='fluency').map(s=>({y: s.score})) };
+    const rtSeries = { color:'#5A6AA8', points: sessions.filter(s=>s.avgMs!=null).map(s=>({y: Math.round(s.avgMs/100)/10})) };
+
+    function avgAcc(task){
+      const arr = sessions.filter(s=>s.task===task && s.maxScore);
+      if(!arr.length) return 0;
+      return Math.round(100*arr.reduce((a,s)=>a+s.score/s.maxScore,0)/arr.length);
+    }
+
+    let html = `<div class="imltp-card">
+      <div class="imltp-field-label">Accuracy by module (average across sessions)</div>
+      ${barChartSVG([
+        {label:'Naming', value:avgAcc('naming'), color:'#2E3B6B'},
+        {label:'Comprehension', value:avgAcc('comprehension'), color:'#8A5A2E'}
+      ])}
+    </div>`;
+
+    html += `<div class="imltp-card">
+      <div class="imltp-field-label">Accuracy trend across sessions (%)</div>
+      ${lineChartSVG([
+        {color:'#2E3B6B', points:namingSeries.points},
+        {color:'#8A5A2E', points:compSeries.points}
+      ], {maxY:100})}
+      <div class="imltp-legend">
+        <span><span class="imltp-dot" style="background:#2E3B6B"></span>Naming</span>
+        <span><span class="imltp-dot" style="background:#8A5A2E"></span>Comprehension</span>
+      </div>
+    </div>`;
+
+    if(fluencySeries.points.length){
+      html += `<div class="imltp-card">
+        <div class="imltp-field-label">Verbal fluency &mdash; unique words per session</div>
+        ${lineChartSVG([{color:'#2F6E4F', points:fluencySeries.points}], {})}
+      </div>`;
+    }
+
+    if(rtSeries.points.length){
+      html += `<div class="imltp-card">
+        <div class="imltp-field-label">Average response time (seconds)</div>
+        ${lineChartSVG([{color:'#5A6AA8', points:rtSeries.points}], {})}
+      </div>`;
+    }
+
+    html += `<div class="imltp-card">
+      <div class="imltp-field-label">Session log</div>
+      <table class="imltp-log">
+        <thead><tr><th>Date</th><th>Module</th><th>Condition tag</th><th>Score</th></tr></thead>
+        <tbody>
+          ${sessions.slice().reverse().map(s=>`<tr>
+            <td>${new Date(s.date).toLocaleDateString()}</td>
+            <td class="strong">${s.task}</td>
+            <td>${s.condition}</td>
+            <td>${s.maxScore? s.score+'/'+s.maxScore : s.score}</td>
+          </tr>`).join('')}
+        </tbody>
+      </table>
+      <div class="imltp-actions">
+        <button class="imltp-btn imltp-btn-ghost" id="imltp-clear-history">Clear history</button>
+      </div>
+    </div>`;
+
+    analysisEl.innerHTML = html;
+    document.getElementById('imltp-clear-history').onclick = async ()=>{
+      sessions = [];
+      await persist();
+      renderAnalysis();
+    };
+  }
+
+  renderSetup();
+  loadSessions();
+})();
+</script>
